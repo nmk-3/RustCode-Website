@@ -17,7 +17,7 @@ footer a{min-height:44px}
 footer svg{width:1em}
 .row a:hover{background:var(--hover);border-color:var(--accent)}
 .intro{isolation:isolate;text-align:center;overflow:clip;padding-top:clamp(1.8rem,3vw,4rem);position:relative}
-.intro:before{content:"";position:absolute;z-index:-2;inset:0;background:var(--paper)}
+.intro:before{content:"";position:absolute;z-index:-2;inset:0;background:transparent}
 
 
 h1{font:700 clamp(3.75rem,6.3vw,6.25rem)/1.12 "Segoe UI",sans-serif;letter-spacing:-.045em;margin:.4rem 0 .75rem}
@@ -262,3 +262,38 @@ article+article{border-top:1px solid color-mix(in srgb,var(--line) 65%,transpare
  .plugin-row{display:block}
 }
 @media(max-width:23rem){:root{--page:94%}}
+
+/* One fixed, decorative grid spans the page, behind all interactive content. */
+.sky { position: relative; z-index: 1; }
+.page-dots {
+  --dot-color: #1515151c;
+  --dot-active: #af391070;
+  --grid-x: 50%;
+  --grid-y: 50%;
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle, var(--dot-color) 1px, transparent 1.35px);
+  background-size: 26px 26px;
+  background-position: center top;
+}
+:root:has(meta[name=color-scheme][content=dark]) .page-dots {
+  --dot-color: #fafafa1c;
+  --dot-active: #ff915e75;
+}
+.page-dots::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--dot-active) 1.15px, transparent 1.55px);
+  background-size: inherit;
+  background-position: inherit;
+  mask-image: radial-gradient(ellipse 200px 160px at var(--grid-x) var(--grid-y), #000 0%, #000c 28%, transparent 100%);
+  opacity: 0;
+  transition: opacity 160ms ease-out;
+}
+.page-dots.is-active::after { opacity: 1; }
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .page-dots::after { display: none; }
+}

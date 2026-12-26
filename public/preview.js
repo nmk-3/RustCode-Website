@@ -167,3 +167,36 @@ header.addEventListener('focusin', () => header.classList.remove('away'));
 window.addEventListener('scroll',updateHeader,{passive:true});
 window.addEventListener('pageshow',updateHeader);
 updateHeader();
+
+// The spotlight updates only when a fine pointer moves over the page.
+const dots = document.querySelector('.page-dots');
+const interactiveDots = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+let dotFrame = 0;
+let dotPointer = null;
+
+function hideDots() {
+  if (dotFrame) cancelAnimationFrame(dotFrame);
+  dotFrame = 0;
+  dotPointer = null;
+  dots.classList.remove('is-active');
+}
+
+window.addEventListener('pointermove', event => {
+  if (!interactiveDots.matches || event.pointerType !== 'mouse') { hideDots(); return; }
+  dotPointer = [event.clientX, event.clientY];
+  if (dotFrame) return;
+  dotFrame = requestAnimationFrame(() => {
+    dotFrame = 0;
+    if (!dotPointer) return;
+    const rect = dots.getBoundingClientRect();
+    const x = dotPointer[0] - rect.left;
+    const y = dotPointer[1] - rect.top;
+    if (x < 0 || y < 0 || x > rect.width || y > rect.height) { hideDots(); return; }
+    dots.style.setProperty('--grid-x', x + 'px');
+    dots.style.setProperty('--grid-y', y + 'px');
+    dots.classList.add('is-active');
+  });
+}, { passive: true });
+document.documentElement.addEventListener('pointerleave', hideDots);
+window.addEventListener('blur', hideDots);
+interactiveDots.addEventListener('change', hideDots);
