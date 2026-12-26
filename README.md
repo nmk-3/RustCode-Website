@@ -6,6 +6,10 @@ The official website for [RustCode](https://github.com/nmk-3/RustCode), a lightw
 
 Open `public/index.html` in a browser. This is a static HTML/CSS/JavaScript site, without build-time dependencies.
 
+## Release readiness
+
+The download links are prepared for v0.3.3. Publish the website only after the corresponding RustCode release and all five matching archives/installers and SHA-256 files are publicly available. The asset names must be checked against GitHub Releases before deployment.
+
 ## Deployment (Cloudflare Pages)
 
 Connect the website repository to Cloudflare Pages with these settings:

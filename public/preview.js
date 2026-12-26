@@ -37,7 +37,7 @@ const japanese = {
   "Keep a function open next to its callers, or preview Markdown alongside the source.": "関数の定義と呼び出し元を左右に並べたり、Markdown の原稿とプレビューを見比べたりできます。",
   "Terminal": "ターミナル",
   "Git": "Git",
-  "v0.3.2 · MIT License": "v0.3.2 · MIT ライセンス",
+  "v0.3.3 · MIT License": "v0.3.3 · MIT ライセンス",
   "Preview · tar.xz": "プレビュー版 · tar.xz",
   "Build your project and run tests alongside your code using PowerShell on Windows or your usual shell on macOS and Linux.": "コードを開いたままビルドやテストを実行できます。Windows では PowerShell、macOS と Linux では普段のシェルを使えます。",
   "Review a diff, stage a file or a single hunk, and commit your changes without leaving the editor.": "差分を見比べ、変更のまとまりごとにステージして、必要な部分だけをコミットできます。",
@@ -123,8 +123,8 @@ function setLanguage(code) {
   const ja = code === 'ja';
   menu.value = document.documentElement.lang = ja ? 'ja' : 'en';
   updates.forEach(update => update(ja));
-  for (const link of document.querySelectorAll('a[href*="/README"]')) {
-    link.href = link.href.replace(/README(\.ja)?\.md$/,ja ? 'README.ja.md' : 'README.md');
+  for (const link of document.querySelectorAll('a[href*="/README"],a[href*="/PLUGINS"]')) {
+    link.href = link.href.replace(/(README|PLUGINS)(\.ja)?\.md$/,ja ? '$1.ja.md' : '$1.md');
   }
   screenLink.href = shot.src = ja ? '02-editor.png' : 'editor-en.png';
 }
