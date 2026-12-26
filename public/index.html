@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RustCode — A lightweight code editor built with Rust</title>
+<meta name="description" content="RustCode is a lightweight code editor for Windows, macOS and Linux. Edit side by side, run commands, preview Markdown and review Git changes in one window." data-ja="RustCode は Windows、macOS、Linux 向けの軽量コードエディターです。分割編集、内蔵ターミナル、Markdown プレビュー、Git の差分確認をひとつの画面で行えます。">
+<link rel="canonical" href="https://rustcode.net/">
+<meta property="og:title" content="RustCode — A lightweight code editor built with Rust">
+<meta property="og:description" content="Edit, run and review code in one window on Windows, macOS and Linux.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rustcode.net/">
+<meta property="og:image" content="https://rustcode.net/share.png">
+<link rel="icon" href="rustcode.ico">
+<meta name="color-scheme" content="light">
+<script>try{if(localStorage.getItem("rc-theme")==="dark")document.querySelector("[name=color-scheme]").content="dark"}catch{}</script>
+<link rel="stylesheet" href="style.css">
+<script src="preview.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<div class="sky">
+<header>
+<a href="#top" class="brand"><img src="rustcode.ico" width="36" height="36" alt="">RustCode</a>
+<div class="tools"><button hidden type="button" aria-label="Dark mode" aria-pressed="false"><svg aria-hidden="true" class="lucide lucide-moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /> </svg> <svg aria-hidden="true" class="lucide lucide-sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg> </button><label hidden><svg aria-hidden="true" class="lucide lucide-globe" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /> </svg> <select aria-label="Language"><option lang="en" value="en">English</option><option lang="ja" value="ja">日本語</option></select></label></div>
+</header>
+<main id="main">
+<section class="intro">
+
+<h1>RustCode</h1>
+<p>A lightweight code editor built with Rust</p>
+<div class="actions"><a class="primary" href="#download"><svg aria-hidden="true" class="lucide lucide-download" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /> </svg>  Download</a><a class="secondary" href="https://github.com/nmk-3/RustCode/blob/main/README.md"> Documentation</a></div>
+<figure id="screen">
+<a href="editor-en.png" aria-label="Open the editor screenshot at full size"><img src="editor-en.png" alt="Editing main.rs in RustCode" width="1280" height="800" fetchpriority="high"></a>
+</figure>
+</section>
+<section id="features" class="wrap">
+<h2>Features</h2>
+<div class="grid">
+<article><h3>Split editing</h3><p>Keep a function open next to its callers, or preview Markdown alongside the source.</p></article>
+<article><h3>Terminal</h3><p>Build your project and run tests alongside your code using PowerShell on Windows or your usual shell on macOS and Linux.</p></article>
+<article><h3>Git</h3><p>Review a diff, stage a file or a single hunk, and commit your changes without leaving the editor.</p></article>
+<article><h3>Code completion</h3><p>Get suggestions as you type, see errors and jump to definitions. These features require a separate language server for the language you use.</p></article>
+</div>
+</section>
+<section id="plugins"><div class="wrap">
+<h2>Plugins</h2>
+<div class="plugin-row"><p>Extend the editor with custom commands and color themes, or write your own plugin.</p><a href="https://github.com/nmk-3/RustCode/blob/main/PLUGINS.md">Plugin guide <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg> </a></div>
+<div class="plugin-row"><p>Nine language packs come with RustCode and can be updated independently of the editor.</p><a href="https://github.com/nmk-3/RustCode-Plugins/blob/main/README.md">Language packs <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg> </a></div>
+</div></section>
+<section id="download" class="wrap">
+<h2>Download RustCode</h2>
+<p>v0.3.2 · MIT License</p>
+<div class="row"><div><h3>Windows</h3>Windows 10 / 11 · x64</div><a href="https://github.com/nmk-3/RustCode/releases/download/v0.3.2/RustCode-v0.3.2-windows-x64-setup.exe"> Installer</a><a href="https://github.com/nmk-3/RustCode/releases/download/v0.3.2/RustCode-v0.3.2-windows-x64.zip"> Portable ZIP</a></div>
+<div class="row"><div><h3>macOS</h3>macOS 14 or later</div><a href="https://github.com/nmk-3/RustCode/releases/download/v0.3.2/RustCode-v0.3.2-macos-arm64-preview.zip"> Apple Silicon</a><a href="https://github.com/nmk-3/RustCode/releases/download/v0.3.2/RustCode-v0.3.2-macos-x86_64-preview.zip"> Intel (preview)</a></div>
+<div class="row"><div><h3>Linux</h3>Preview · tar.xz</div><a href="https://github.com/nmk-3/RustCode/releases/download/v0.3.2/RustCode-v0.3.2-linux-x86_64.tar.xz">Linux x86-64</a></div>
+<details><summary>Verify your download and launch RustCode</summary>
+<p>Compare the SHA-256 hash of your download with the corresponding .sha256 file on the <a href="https://github.com/nmk-3/RustCode/releases/tag/v0.3.2">release page</a>. In Windows PowerShell, use <code>Get-FileHash</code>. On macOS, use <code>shasum -a 256</code>. On Linux, use <code>sha256sum</code> to check the hash.</p>
+<p>Windows builds are unsigned and macOS builds are not notarized, so you may see a warning at launch. Linux builds target Ubuntu Desktop 24.04 and Debian 13 with glibc 2.39 or later. See the <a href="https://github.com/nmk-3/RustCode/blob/main/README.md">installation guide</a> for details.</p></details>
+<a href="https://github.com/nmk-3/RustCode/releases">All releases <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg> </a>
+</section>
+</main>
+<footer><a href="#top" class="brand"><img src="rustcode.ico" alt="" width="30" height="30">RustCode</a><a href="LICENSE.txt">MIT License</a><a href="https://github.com/nmk-3/RustCode/issues">Report an issue <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg> </a><a href="https://github.com/nmk-3/RustCode">GitHub <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg> </a></footer>
+</div></body></html>

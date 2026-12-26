@@ -1,0 +1,9 @@
+# Local development and generated packages
+node_modules/
+.wrangler/
+.env
+.env.*
+*.zip
+*.log
+.DS_Store
+Thumbs.db
