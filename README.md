@@ -8,7 +8,7 @@ Open `public/index.html` in a browser. This is a static HTML/CSS/JavaScript site
 
 ## Release readiness
 
-The download links are prepared for v0.3.3. Publish the website only after the corresponding RustCode release and all five matching archives/installers and SHA-256 files are publicly available. The asset names must be checked against GitHub Releases before deployment.
+The download links are prepared for v0.3.4. Publish the website only after the corresponding RustCode release and all four matching archives/installers and SHA-256 files are publicly available. The asset names must be checked against GitHub Releases before deployment.
 
 ## Deployment (Cloudflare Pages)
 
