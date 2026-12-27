@@ -23,7 +23,7 @@ After a successful deployment, add `rustcode.net` in Custom domains. The apex do
 
 ## Release updates
 
-Update the version, download links and platform labels in `public/index.html` and the translations in `public/preview.js` against the official GitHub release. Update the screenshots and social image when needed. Preserve the included license notices.
+Update the version, download links and platform labels in `public/index.html` and the translations in `public/preview.js` against the official GitHub release. Update the English and Japanese documentation (`docs.html`, `docs.ja.html`), plugin guides (`plugins.html`, `plugins.ja.html`), and release indexes (`releases.html`, `releases.ja.html`) when the corresponding content changes. Keep release indexes in sync with the actual public GitHub release assets, including SHA-256 sidecars and historical releases. Update the screenshots and social image when needed. Preserve the included license notices.
 
 ---
 

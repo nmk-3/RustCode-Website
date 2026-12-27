@@ -1,4 +1,5 @@
 const japanese = {
+  "RustCode on X": "RustCode の X アカウント",
   "RustCode — A lightweight code editor built with Rust": "RustCode — Rust製の軽量コードエディター",
   "Edit, run and review code in one window on Windows, macOS and Linux.": "Windows・macOS・Linux対応。コードの編集から実行、Gitの差分確認まで。",
   "Skip to content": "本文へ移動",
@@ -46,25 +47,70 @@ const japanese = {
   "Nine language packs come with RustCode and can be updated independently of the editor.": "日本語を含む9言語の公式パックを同梱しています。言語パックは本体とは別に更新できます。"
 };
 const screenLink = document.querySelector('figure > a');
-const shot = screenLink.querySelector('img');
+const shot = screenLink?.querySelector('img');
+const docPage = document.body.dataset.docPage;
 const menu = document.querySelector('select');
 const theme = document.querySelector('.tools button');
 const scheme = document.querySelector('meta[name=color-scheme]');
 function save(key,value) {
   try { localStorage.setItem(key,value); } catch {}
 }
+// file:// storage is browser-dependent; carry the theme only between local preview pages.
+function themedPageUrl(href, dark) {
+  if (location.protocol !== 'file:' || !href || href.startsWith('#')) return href;
+  const url = new URL(href, location.href);
+  const folder = location.pathname.slice(0, location.pathname.lastIndexOf('/') + 1);
+  if (url.protocol !== 'file:' || !url.pathname.startsWith(folder)) return href;
+  const file = url.pathname.slice(folder.length);
+  if (!/^(?:index|docs|plugins|releases)(?:\.ja)?\.html$/.test(file)) return href;
+  url.searchParams.set('theme', dark ? 'dark' : 'light');
+  return file + url.search + url.hash;
+}
+function syncPreviewLinks(dark) {
+  if (location.protocol !== 'file:') return;
+  for (const link of document.querySelectorAll('a[href]')) {
+    const href = link.getAttribute('href');
+    const next = themedPageUrl(href, dark);
+    if (next !== href) link.setAttribute('href', next);
+  }
+}
 function setTheme(dark) {
   scheme.content = dark ? 'dark' : 'light';
   theme.setAttribute('aria-pressed', String(dark));
+  syncPreviewLinks(dark);
 }
 setTheme(scheme.content === 'dark');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let changingTheme;
 let requestedDark = scheme.content === 'dark';
+const previewTheme = location.protocol === 'file:' ? new URLSearchParams(location.search).get('theme') : null;
+if (previewTheme === 'light' || previewTheme === 'dark') save('rc-theme', previewTheme);
+function restoreTheme() {
+  try {
+    const value = localStorage.getItem('rc-theme');
+    if (value !== 'light' && value !== 'dark') return;
+    requestedDark = value === 'dark';
+    changingTheme?.skipTransition();
+    setTheme(requestedDark);
+  } catch {}
+}
+// A cached history entry and other tabs must use the latest stored preference.
+window.addEventListener('pageshow', restoreTheme);
+window.addEventListener('storage', event => {
+  if (event.key === 'rc-theme') restoreTheme();
+});
 
 theme.addEventListener('click', () => {
   requestedDark = !requestedDark;
   save('rc-theme', requestedDark ? 'dark' : 'light');
+  syncPreviewLinks(requestedDark);
+  if (location.protocol === 'file:') {
+    try {
+      const url = new URL(location.href);
+      url.searchParams.set('theme', requestedDark ? 'dark' : 'light');
+      history.replaceState(history.state, '', url);
+    } catch {}
+  }
   const apply = () => setTheme(requestedDark);
   if (changingTheme || reduceMotion.matches || !document.startViewTransition) {
     changingTheme?.skipTransition();
@@ -125,14 +171,28 @@ function setLanguage(code) {
   for (const link of document.querySelectorAll('a[href*="/README"],a[href*="/PLUGINS"]')) {
     link.href = link.href.replace(/(README|PLUGINS)(\.ja)?\.md$/,ja ? '$1.ja.md' : '$1.md');
   }
-  screenLink.href = shot.src = ja ? '02-editor.png' : 'editor-en.png';
+  if (screenLink && shot) screenLink.href = shot.src = ja ? '02-editor.png' : 'editor-en.png';
+  for (const link of document.querySelectorAll('[data-local-page]')) {
+    link.href = themedPageUrl(link.dataset.localPage + (ja ? '.ja.html' : '.html'), requestedDark);
+  }
 }
 menu.addEventListener('change', () => {
-  setLanguage(menu.value);
   save('rc-language',menu.value);
+  if (docPage) {
+    location.href = themedPageUrl(docPage + (menu.value === 'ja' ? '.ja.html' : '.html') + location.hash, requestedDark);
+    return;
+  }
+  setLanguage(menu.value);
 });
-let initial = 'en';
-try { initial = localStorage.getItem('rc-language') || initial; } catch {}
+let initial = docPage ? document.documentElement.lang : 'en';
+if (!docPage) {
+  try { initial = localStorage.getItem('rc-language') || initial; } catch {}
+  const language = new URLSearchParams(location.search).get('lang');
+  if (language === 'ja' || language === 'en') {
+    initial = language;
+    save('rc-language', language);
+  }
+}
 setLanguage(initial);
 theme.hidden = menu.parentElement.hidden = false;
 

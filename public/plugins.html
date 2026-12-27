@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plugin guide | RustCode</title>
+<meta name="description" content="Extend RustCode with scripts, themes, and language support.">
+<link rel="canonical" href="https://rustcode.net/plugins">
+<link rel="alternate" hreflang="en" href="https://rustcode.net/plugins"><link rel="alternate" hreflang="ja" href="https://rustcode.net/plugins.ja">
+<link rel="icon" href="rustcode.ico"><meta name="color-scheme" content="light">
+<script>try{const q=location.protocol==="file:"?new URLSearchParams(location.search).get("theme"):null;const t=q==="light"||q==="dark"?q:localStorage.getItem("rc-theme");if(t==="dark"||t==="light")document.querySelector("[name=color-scheme]").content=t}catch{}</script>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="docs.css"><script src="preview.js" defer></script>
+</head>
+<body id="top" class="docs-page" data-doc-page="plugins">
+<a class="skip" href="#main">Skip to content</a><div class="page-dots" aria-hidden="true"></div><div class="sky">
+<header>
+<a href="index.html" class="brand"><img src="rustcode.ico" width="36" height="36" alt="">RustCode</a>
+<div class="tools"><button hidden type="button" aria-label="Dark mode" aria-pressed="false"><svg aria-hidden="true" class="lucide lucide-moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /> </svg> <svg aria-hidden="true" class="lucide lucide-sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg> </button><label hidden><svg aria-hidden="true" class="lucide lucide-globe" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /> </svg> <select aria-label="Language"><option lang="en" value="en">English</option><option lang="ja" value="ja">日本語</option></select></label></div>
+</header>
+<noscript><p style="text-align:center"><a hreflang="ja" lang="ja" href="plugins.ja.html">日本語</a></p></noscript>
+<main id="main" class="docs-layout">
+<nav class="docs-nav" aria-label="On this page"><div class="docs-pages"><a href="docs.html">Documentation</a><a href="plugins.html" aria-current="page">Plugin guide</a><a href="releases.html">All releases</a></div><p class="docs-nav-label">On this page</p><ul><li><a href="#start">Quick start</a></li><li><a href="#structure">Plugin structure</a></li><li><a href="#example">First Rhai plugin</a></li><li><a href="#permissions">Permissions</a></li><li><a href="#reference">Developer reference</a></li></ul><a class="docs-back" href="index.html#download">Download <span aria-hidden="true">→</span></a></nav>
+<div class="docs-content"><div class="docs-heading"><h1>Plugin guide</h1><p>Extend RustCode with scripts, themes, and language support.</p></div>
+<section id="start"><h2>Quick start</h2><p>Open Extensions (Ctrl+Shift+X) and select Create New. Choose a plugin name using lowercase ASCII letters, digits, hyphens or underscores, then select a template.</p><ul><li>Command or View: sandboxed Rhai.</li><li>Python or JavaScript: external-process plugin with SDK.</li><li>Theme or Language: data-only plugin.</li></ul><p>Edit and save the template, run Plugins: Reload from the Command Palette, then invoke your command.</p></section>
+<section id="structure"><h2>Plugin structure</h2><p>A plugin is a folder containing a plugin.toml manifest and any files implementing its behavior.</p><pre><code>plugins/
+  hello/
+    plugin.toml
+    main.rhai</code></pre><p>Install another author's plugin using Install from Folder. The Extensions view lets you disable plugins.</p></section>
+<section id="example"><h2>First Rhai plugin</h2><p>plugin.toml</p><pre><code>id = &quot;hello&quot;
+name = &quot;Hello&quot;
+version = &quot;1.0.0&quot;
+description = &quot;Greet the selected name&quot;
+author = &quot;Your name&quot;
+
+[[commands]]
+id = &quot;greet&quot;
+title = &quot;Hello: greet selection&quot;
+function = &quot;greet&quot;</code></pre><p>main.rhai</p><pre><code>fn greet() {
+    let name = selection();
+    if name == &quot;&quot; {
+        notify(&quot;Select a name first.&quot;);
+        return;
+    }
+    replace_selection(`Hello, ${name}!`);
+}</code></pre></section>
+<section id="permissions"><h2>Permissions</h2><p>Editing document text and contributing UI, themes, syntax and snippets are available without extra permissions. File access, external programs, networking and clipboard access require user approval.</p><dl class="docs-pairs"><div><dt>workspace.read / workspace.write</dt><dd>Read or write workspace files</dd></div><div><dt>fs</dt><dd>Access PC files</dd></div><div><dt>process</dt><dd>Run external programs</dd></div><div><dt>network</dt><dd>Access the network</dd></div><div><dt>clipboard</dt><dd>Read or write clipboard</dd></div></dl><p>Process plugins run with your OS permissions. Only approve authors you trust; SDK templates and bundled examples are not granted permission automatically.</p></section>
+<section id="reference"><h2>Developer reference</h2><p>Detailed API definitions, limits and examples are maintained with the source. The following references are pinned to v0.3.4.</p><ul><li><a href="https://github.com/nmk-3/RustCode/blob/v0.3.4/PLUGINS.md">Full API and development guide ↗</a></li><li><a href="https://github.com/nmk-3/RustCode/blob/v0.3.4/docs/plugins-ui.md">Plugin UI ↗</a></li><li><a href="https://github.com/nmk-3/RustCode/blob/v0.3.4/docs/plugins-process.md">Process protocol ↗</a></li><li><a href="https://github.com/nmk-3/RustCode/blob/v0.3.4/docs/official-plugins.md">Official plugin distribution and updates ↗</a></li></ul></section>
+</div></main>
+<footer><a href="index.html">Home</a><a href="LICENSE.txt">MIT License</a><a href="https://github.com/nmk-3/RustCode"><svg class="social-mark" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 .75C5.65.75.5 5.9.5 12.25c0 5.08 3.29 9.39 7.87 10.91.58.11.79-.25.79-.55v-2.14c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.95.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.96 10.96 0 0 1 5.75 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.82 1.18 3.08 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.16c0 .3.21.66.8.55a11.5 11.5 0 0 0 7.86-10.91C23.5 5.9 18.35.75 12 .75Z"/></svg> GitHub <svg aria-hidden="true" focusable="false" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a class="social-x" href="https://x.com/rustcode_app" aria-label="RustCode on X"><svg class="social-mark" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.583-6.64 7.583H.47l8.6-9.835L0 1.154h7.594l5.243 6.932zM17.61 20.644h2.039L6.488 3.24H4.3z"/></svg><svg aria-hidden="true" focusable="false" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></footer>
+</div></body></html>
