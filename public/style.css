@@ -299,3 +299,30 @@ article+article{border-top:1px solid color-mix(in srgb,var(--line) 65%,transpare
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
   .page-dots::after { display: none; }
 }
+
+/* The error page uses the shared header, theme, navigation and dot grid. */
+.error-page .sky{
+  display:flex;flex-direction:column;min-height:100vh;min-height:100svh;
+}
+.error-page .error-main{
+  flex:1;display:grid;place-items:center;width:var(--page);margin-inline:auto;
+  padding-block:clamp(3rem,9vh,7rem);text-align:center;
+}
+.error-page .error-message{
+  width:min(100%,42rem);background:var(--paper);padding:clamp(1rem,4vw,2.5rem);
+}
+.error-page .error-code{
+  font:700 clamp(5rem,15vw,9rem)/1 "Segoe UI",sans-serif;
+  letter-spacing:-.025em;color:var(--accent);
+}
+.error-page h1{
+  font-size:clamp(1.65rem,4vw,2.65rem);line-height:1.25;
+  margin:1.1rem 0 .85rem;letter-spacing:-.035em;text-wrap:balance;
+}
+.error-page :lang(ja) h1{letter-spacing:0}
+.error-page .error-description{
+  color:var(--muted);max-width:38rem;margin-inline:auto;text-wrap:pretty;
+}
+.error-page .actions{flex-wrap:wrap;margin:1.4rem auto 0}
+.error-page .actions a:first-child{color:var(--accent)}
+.error-page .brand{min-height:44px}
