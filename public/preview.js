@@ -67,7 +67,7 @@ const japanese = {
   "Keep a function open next to its callers, or preview Markdown alongside the source.": "関数の定義と呼び出し元を左右に並べたり、Markdown の原稿とプレビューを見比べたりできます。",
   "Terminal": "ターミナル",
   "Git": "Git",
-  "v1.0.0 · MIT License": "v1.0.0 · MIT ライセンス",
+  "v1.0.1 · MIT License": "v1.0.1 · MIT ライセンス",
   "x86-64 · tar.xz": "x86-64 · tar.xz",
   "Build your project and run tests alongside your code using PowerShell on Windows or your usual shell on macOS and Linux.": "コードを開いたままビルドやテストを実行できます。Windows では PowerShell、macOS と Linux では普段のシェルを使えます。",
   "Review a diff, stage a file or a single hunk, and commit your changes without leaving the editor.": "差分を見比べ、変更のまとまりごとにステージして、必要な部分だけをコミットできます。",

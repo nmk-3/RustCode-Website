@@ -25,6 +25,7 @@
 .docs-content ul{padding-inline-start:1.35rem}
 .docs-content li{margin:.35rem 0}
 .docs-content a{display:inline;color:var(--accent);text-decoration:underline;text-underline-offset:.2em}
+.docs-content .lucide-arrow-up-right{width:1em;height:1em;vertical-align:-.125em;pointer-events:none}
 .docs-content pre{margin:.7rem 0 1rem;padding:.85rem 1rem;border:1px solid var(--line);border-radius:5px;background:var(--hover);overflow-x:auto;max-width:100%;line-height:1.65;font-size:.9rem}
 .docs-content code,.docs-content kbd{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
 .docs-content kbd{background:var(--hover);border:1px solid var(--line);border-radius:4px;padding:.1em .35em;white-space:nowrap;color:var(--ink)}

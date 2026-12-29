@@ -8,7 +8,7 @@ Open `public/index.html` in a browser. This is a static HTML/CSS/JavaScript site
 
 ## Release readiness
 
-The download links are prepared for v1.0.0. Publish the website only after the corresponding RustCode release and all five matching archives/installers and SHA-256 files are publicly available. The asset names must be checked against GitHub Releases before deployment. The Intel Mac release requires successful Intel build CI; operation on physical Intel hardware remains unverified.
+The download links are prepared for v1.0.1. Publish the website only after the corresponding RustCode release and all five matching archives/installers and SHA-256 files are publicly available. The asset names must be checked against GitHub Releases before deployment. The Intel Mac release requires successful Intel build CI; operation on physical Intel hardware remains unverified.
 
 ## Deployment (Cloudflare Workers)
 
