@@ -8,7 +8,7 @@ Open `public/index.html` in a browser. This is a static HTML/CSS/JavaScript site
 
 ## Release readiness
 
-The download links are prepared for v1.0.1. Publish the website only after the corresponding RustCode release and all five matching archives/installers and SHA-256 files are publicly available. The asset names must be checked against GitHub Releases before deployment. The Intel Mac release requires successful Intel build CI; operation on physical Intel hardware remains unverified.
+The local download links and release index are prepared for v1.1.0. The release date is not yet recorded; use the actual published GitHub release date when available, never a guessed date. Publish the website only after the corresponding RustCode release and all five matching archives/installers and their five SHA-256 files are publicly available. The asset names must be checked against GitHub Releases before deployment. RustCode includes rx-lsp 1.0.0 in the executable; there are no separate language-server installer or companion assets. The Intel Mac release requires successful Intel build CI; operation on physical Intel hardware remains unverified.
 
 ## Deployment (Cloudflare Workers)
 
@@ -34,7 +34,7 @@ RustCode の公式サイト専用リポジトリです。本体とプラグイ�
 - ローカル確認: public/index.html または public/404.html をブラウザーで開く。HTTP 404 と追加エラー（400、403、405、429、500、502、503、504）は npx wrangler dev --local で確認する。通常のファイルは静的配信を維持し、Worker を通るエラーのみカスタム表示する。Cloudflare 側のセキュリティ制限や基盤障害は独自ページで上書きしない。
 - Cloudflare Workers: ブランチ main、ビルドコマンドなし、デプロイコマンド npx wrangler deploy、静的ファイル public。
 - カスタムドメイン rustcode.net は Cloudflare ダッシュボードで管理する。
-- 新版リリース時は HTML と翻訳辞書内のバージョン・配布 URL・動作環境を更新する。
+- v1.1.0 用の更新は本体の公開と5種類の配布物・5種類の SHA-256 ファイルを確認してから Push・デプロイする。公開日は実際の GitHub リリースで確認する。rx-lsp 1.0.0 は本体に組み込まれており、別の言語サーバー配布物は不要。
 - DNS 切り替え前には既存レコードを控え、ライセンス表記を保持する。
 
 [Cloudflare Workers static assets](https://developers.cloudflare.com/workers/static-assets/) · [Custom domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)
