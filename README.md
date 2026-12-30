@@ -8,7 +8,7 @@ Open `public/index.html` in a browser. This is a static HTML/CSS/JavaScript site
 
 ## Release readiness
 
-The local download links and release index are prepared for v1.1.0. The release date is not yet recorded; use the actual published GitHub release date when available, never a guessed date. Publish the website only after the corresponding RustCode release and all five matching archives/installers and their five SHA-256 files are publicly available. The asset names must be checked against GitHub Releases before deployment. RustCode includes rx-lsp 1.0.0 in the executable; there are no separate language-server installer or companion assets. The Intel Mac release requires successful Intel build CI; operation on physical Intel hardware remains unverified.
+The local download links and release index are prepared for v1.1.0. The confirmed GitHub release date is 2026-12-30 (UTC). Publish the website only after the corresponding RustCode release and all five matching archives/installers and their five SHA-256 files are publicly available. The asset names must be checked against GitHub Releases before deployment. RustCode includes rx-lsp 1.0.0 in the executable; there are no separate language-server installer or companion assets. The Intel Mac release requires successful Intel build CI; operation on physical Intel hardware remains unverified.
 
 ## Deployment (Cloudflare Workers)
 
